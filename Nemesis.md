@@ -1,4 +1,3 @@
-# Nemesis
 This package provides helpers for creating new Blocks and Field Groups.
 
 ## What is in the package
