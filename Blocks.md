@@ -1,4 +1,3 @@
-# Blocks
 When adding a new block to the Gutenberg editor there is a base class the contains the main functions you need to do this.
 
 ## Getting started
