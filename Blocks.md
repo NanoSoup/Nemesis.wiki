@@ -12,10 +12,13 @@ namespace SiteName\Classes\ACF\Blocks\Common;
 
 // Base Fields provides core ACF fields for us to use when registering the field group
 use NanoSoup\Nemesis\ACF\BaseFields;
+
 // Block provides the helper functions for registering a new block
 use NanoSoup\Nemesis\ACF\Blocks\Block;
+
 // BlockInterface this provides us with the structure our block class should follow
 use NanoSoup\Nemesis\ACF\Blocks\BlockInterface;
+
 // Timber used for rendering the view
 use Timber\Timber;
 
