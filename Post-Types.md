@@ -98,7 +98,7 @@ Once you have this you are then able to amend the post type object by adding the
 When adding the template you are also able to amend the editing capabilities of the user for this template by doing something like: `$post_type_object->template_lock = 'all';`
 
 For this there are two options:
-```
-all — prevents all operations. It is not possible to insert new blocks, move existing blocks, or delete blocks.
-insert — prevents inserting or removing blocks, but allows moving existing blocks.
-```
+
+> all — prevents all operations. It is not possible to insert new blocks, move existing blocks, or delete blocks.
+
+> insert — prevents inserting or removing blocks, but allows moving existing blocks.
