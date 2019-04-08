@@ -7,6 +7,8 @@ Flexible Content - This allows you to create flexible layout groups within ACF u
 
 Blocks - This is for Gutenberg integration. This provides helper functions / classes to help you to add custom blocks to the Gutenberg editor.
 
+Post types - This provides a helper for creating custom post types and custom taxonomies - you just need to provide it with the bare bones info and then it will handle all the other default stuff for you.
+
 ## Installing:
 This package is a dependancy of the package Mimir but can also be installed on it's own
 ```
