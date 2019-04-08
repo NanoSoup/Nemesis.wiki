@@ -12,3 +12,6 @@ This package is a dependancy of the package Mimir but can also be installed on i
 ```
 composer require nanosoup/nemesis
 ```
+
+## Blocks
+When adding a block you will be registering that blocks field group within the same class, rather than declaring another class just for this. This is to prevent an overload of classes within the website.
