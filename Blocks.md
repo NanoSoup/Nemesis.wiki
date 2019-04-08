@@ -8,15 +8,20 @@ For this example I will be using the Testimonials example which has been used by
 ```
 <?php
 
-namespace SiteName\ACF\Blocks;
+namespace SiteName\Classes\ACF\Blocks\Common;
 
+// Base Fields provides core ACF fields for us to use when registering the field group
+use NanoSoup\Nemesis\ACF\BaseFields;
+// Block provides the helper functions for registering a new block
 use NanoSoup\Nemesis\ACF\Blocks\Block;
+// BlockInterface this provides us with the structure our block class should follow
 use NanoSoup\Nemesis\ACF\Blocks\BlockInterface;
+// Timber used for rendering the view
 use Timber\Timber;
 
 /**
  * Class Testimonials
- * @package SiteName\ACF\Blocks
+ * @package ACF\Blocks
  */
 class Testimonials extends Block implements BlockInterface
 {
@@ -26,20 +31,24 @@ class Testimonials extends Block implements BlockInterface
 
 As you can see above we are extending the base Block class while implementing the Block interface provided by Nemesis. This is so we can make sure we have the functions needed to add the block correctly.
 
-### The init function
-Once you have included the methods from the interface we need to start populating them. The first is the init function. This is used to register the block itself once ACF has loaded.
+### The constructor function
+Once you have included the methods from the interface we need to start populating them. The first is the constructor function. This is used to register the block and field group once ACF has loaded.
 ```
 /**
  * @return mixed|void
 */
-public function init(): void
+public function __construct()
 {
+    parent::__construct();
     add_action('acf/init', [$this, 'registerBlock']);
+    add_action('acf/init', [$this, 'registerFieldGroup']);
 }
 ```
 
 ### registerBlock
 This block is what builds the block within the editor for Gutenberg, all this does is register the details for it - the rendering functionality comes later.
+
+For further details on what is available check out: https://wordpress.org/gutenberg/handbook/designers-developers/developers/block-api/block-registration/
 ```
 /**
  * @return mixed
@@ -62,6 +71,18 @@ public function registerBlock(): void
         // Nemesis will handle the creation of a new one if needed
         ->setCat('generic', 'Generic Blocks')
 
+        // This sets what Gutenberg configuration / styling components are available to
+        // the user, by default Nemesis removes the 'align' functionality
+        ->setSupports(['align' => true])
+
+        // This sets which post type this block is valid for - by default Nemesis
+        // limits it to pages and posts
+        ->setPostTypes([
+                'page',
+                'post',
+                'custom-type'
+            ])
+
         ->saveBlock();
 }
 ```
@@ -79,6 +100,23 @@ public static function renderBlock($block): void
 
         $vars['fields']['avatar'] = new \Timber\Image($vars['fields']['avatar']);
 
-        Timber::render( get_stylesheet_directory() . '/classes/ACF/Blocks/views/testimonials.twig', $vars );
+        Timber::render( '/classes/ACF/Blocks/views/testimonials.twig', $vars );
 }
 ```
+
+### Block field group
+This function is no different from adding a normal field group (see: https://github.com/NanoSoup/Nemesis/wiki/ACF-Field-Groups) the only difference is the location attribute of the field group:
+
+```
+'location' => [
+    [
+        [
+            'param' => 'block',
+            'operator' => '==',
+            'value' => 'acf/testimonial',
+        ]
+    ]
+],
+```
+
+You set the location to be for `block` and then the value is the slug of your block prefixed with `acf/`
