@@ -3,11 +3,9 @@ Nemesis provides helper functions for registering a custom post type and custom 
 
 The example below will demonstrate how to register Gutenberg templating based on Post Type within your class.
 
-```
-A block template is defined as a list of block items. Such blocks can have predefined attributes, 
-placeholder content, and be static or dynamic. Block templates allow to specify a default initial 
-state for an editor session
-```
+> A block template is defined as a list of block items. Such blocks can have predefined attributes, 
+> placeholder content, and be static or dynamic. Block templates allow to specify a default initial 
+> state for an editor session
 Taken from: https://wordpress.org/gutenberg/handbook/designers-developers/developers/block-api/block-templates/
 
 ### Setting up your class
